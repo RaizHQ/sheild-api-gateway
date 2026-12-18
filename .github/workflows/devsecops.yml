@@ -53,6 +53,7 @@ jobs:
           </settings>
           EOF
 
+      
       # 4. Maven Build and SonarCloud SAST Scan
       - name: SonarCloud SAST Scan
         env:
@@ -61,11 +62,12 @@ jobs:
           SONAR_PROJECT_KEY: ${{ vars.SONAR_PROJECT_KEY }}
           SONAR_ORGANIZATION: ${{ vars.SONAR_ORGANIZATION }}
         run: |
-          mvn -B clean verify sonar:sonar \
+          mvn -B clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
             -Dsonar.projectKey="$SONAR_PROJECT_KEY" \
             -Dsonar.organization="$SONAR_ORGANIZATION" \
             -Dsonar.host.url=https://sonarcloud.io \
             -Dsonar.qualitygate.wait=true
+
 
       # 5. Build Docker Container
       - name: Build Container
