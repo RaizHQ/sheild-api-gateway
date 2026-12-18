@@ -1,4 +1,4 @@
-package com.ousl.sheild_mutual_insurance.api_gateway;
+/*package com.ousl.sheild_mutual_insurance.api_gateway;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -10,4 +10,18 @@ class ApiGatewayApplicationTests {
 	void contextLoads() {
 	}
 
+}*/
+
+
+package com.ousl.sheild_mutual_insurance.api_gateway;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest(properties = "eureka.client.enabled=false")
+class ApiGatewayApplicationTests {
+
+    @Test
+    void contextLoads() {
+    }
 }
